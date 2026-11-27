@@ -1,0 +1,14 @@
+interface:
+  display_name: Website Contact Channels
+  short_description: Add and verify global website contact links
+  default_prompt: Use $website-contact-channels to implement verified customer contact
+    links in my website footer and sidebar.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

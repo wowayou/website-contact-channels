@@ -1,0 +1,13 @@
+{
+  "businessName": "REPLACE_ME",
+  "markets": [],
+  "locales": ["en"],
+  "contactPage": "",
+  "channels": [
+    {"id":"email","value":"","enabled":false,"approved":false,"sidebar":true,"owner":"","backup":"","hours":""},
+    {"id":"phone","value":"","enabled":false,"approved":false,"sidebar":true,"owner":"","backup":"","hours":""},
+    {"id":"whatsapp","value":"","message":"Hello, I would like to request a quote.","enabled":false,"approved":false,"sidebar":true,"owner":"","backup":"","hours":""},
+    {"id":"linkedin","value":"","enabled":false,"approved":false,"sidebar":false,"owner":"","backup":"","hours":""},
+    {"id":"facebook","value":"","enabled":false,"approved":false,"sidebar":false,"owner":"","backup":"","hours":""}
+  ]
+}

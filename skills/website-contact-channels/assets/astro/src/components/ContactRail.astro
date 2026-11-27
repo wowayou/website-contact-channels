@@ -1,0 +1,19 @@
+---
+import ContactLinks from './ContactLinks.astro';
+import config from '../contact/contact.json';
+import { contactLinks } from '../contact/contact-links.mjs';
+const show = contactLinks(config).some(c => c.sidebar);
+---
+{show && <aside class="contact-rail" aria-label="Sales contact shortcuts">
+  <p>Contact sales</p>
+  <ContactLinks placement="sidebar" />
+</aside>}
+<style>
+  .contact-rail { border: 1px solid #c6cbd2; padding: .65rem; border-radius: .5rem; background: #fff; color: #172b3b; max-width: 100%; box-sizing: border-box; }
+  p { margin: 0 0 .2rem; font-weight: 600; }
+  @media (min-width: 1200px) and (min-height: 650px) {
+    .contact-rail { position: fixed; inset-inline-end: 1rem; top: 45%; width: 12rem; z-index: 10; }
+    .contact-rail :global(ul) { flex-direction: column; }
+  }
+  /* Narrow screens: stays in document flow, never covers a form or navigation. */
+</style>

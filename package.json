@@ -1,0 +1,14 @@
+{
+  "name": "website-contact-channels",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Agent skill and practical contact-channel integration guides for Astro, WordPress and HTML.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node skills/website-contact-channels/scripts/check.mjs",
+    "check:example": "node skills/website-contact-channels/scripts/check.mjs skills/website-contact-channels/assets/contact-input.example.json"
+  }
+}
