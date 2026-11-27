@@ -31,6 +31,11 @@ npm run check:example
 
 Astro 集成：从 `skills/website-contact-channels/assets/astro/src/` 复制 `contact/` 和两个 Contact 组件，按中文手册接入现有 Footer 与 BaseLayout。默认配置全部关闭；填入客户批准的真实公开信息后再启用。现有网站的依赖、构建和视觉测试在目标项目完成。
 
+## 终端 Agent 使用与维护
+
+- [终端 Agent 使用说明](docs/AGENT_USAGE.md)：Codex CLI、Claude Code、Pi 的安装、调用、更新与排查。
+- [AGENTS.md](AGENTS.md)：维护本仓库时遵循的项目规范，不是客户网站的执行 Skill。
+
 ## 可以直接给 Agent 的任务
 
 ```text
