@@ -1,14 +1,11 @@
 # AGENTS.md
 
-Repository-wide guidance for agents maintaining this project. For implementing contact channels in another website, use the skill rather than copying these repository rules.
+Repository-maintenance rules only. Do not copy this file into a customer project as the skill's execution instructions.
 
-- Read README.md, skills/website-contact-channels/SKILL.md and relevant references before editing. Inspect the current branch and diff; preserve unrelated changes.
-- Keep this a lightweight, reusable skill and reference implementation: Astro first, WordPress second, native HTML fallback. Native links are the default; add no SDK, API or dependency without a justified requirement.
-- Keep one public configuration source, examples disabled, profile links distinct from direct messaging, and mobile content unobstructed. Preserve existing inquiry routes and copyable contact details.
-- For provider behavior, verify current official documentation; preserve original links, Chinese explanations and uncertainty. Keep Markdown, HTML, skill references and A01–A14 acceptance criteria consistent.
-- Use synthetic fixtures. Never commit credentials, OTPs, private customer data or message evidence. Do not perform real account changes, communications, purchases or deployment without authorization.
-- For URL or configuration changes, add regression cases. Run `npm test` and `npm run check:example` from the root (Node.js 20+, no install required). Update documented counts only from actual output.
-- For Astro/layout changes, follow docs/LOCAL_TESTING.md and run relevant build, mobile and accessibility checks in a real target project if available. Distinguish repository checks from A01–A14 live acceptance; report unrun or blocked checks.
-- Keep changes bounded; report files changed, actual tests, results, limitations and rollback. Commit or push only when authorized; never force-push.
-
-For end users and terminal invocation examples, see [docs/AGENT_USAGE.md](docs/AGENT_USAGE.md).
+- Inspect the current branch, diff and repository instructions before editing; preserve unrelated work.
+- Single-source policy: README.md owns installation, invocation and updates; skills/website-contact-channels/SKILL.md is the sole execution entrypoint. Its references and assets own detailed rules and acceptance criteria. Do not duplicate them in AGENTS.md, README examples, or separate agent guides. Chinese human-facing manuals explain the workflow, not a competing agent standard. Update affected representations when their source changes.
+- Follow the [Agent Skills specification](https://agentskills.io/specification): one matching skill directory and SKILL.md, concise instructions, directly linked on-demand resources. Keep client-specific setup outside the skill. Do not introduce a second skill manifest or independent local copies of the workflow.
+- Verify mutable provider facts against official sources. Preserve original links, research dates and uncertainties; avoid unrelated rewrites.
+- Use synthetic fixtures. Do not commit credentials, OTPs, customer data or private message evidence.
+- For logic/config changes, add regression tests and follow docs/LOCAL_TESTING.md. For docs-only changes, check links, commands and source boundaries. Report actual results and unperformed live tests; never reuse historical passes as current verification.
+- Keep changes bounded. Report changed files, limitations and rollback. Commit or push only when authorized; never force-push.

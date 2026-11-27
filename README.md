@@ -2,63 +2,98 @@
 
 为外贸网站接入可靠的联系方式：**Astro 优先，WordPress 次选，原生 HTML 兜底**。
 
-An English agent skill, Chinese operator guide, and lightweight reference components for international business website contact links.
+An English Agent Skill, Chinese operator guide, and lightweight reference components for international business website contact links.
 
-## 内容
+- [SKILL.md](skills/website-contact-channels/SKILL.md)：唯一业务执行入口，按需加载 references、assets、scripts。
+- [中文操作手册](docs/website-contact-guide.zh-CN.md) · [HTML 阅读版](docs/website-contact-guide.zh-CN.html)：面向客户与人工操作的说明；不是另一套 Agent 执行标准。
+- [本地测试与交接](docs/LOCAL_TESTING.md) · [AGENTS.md](AGENTS.md) · [更新记录](CHANGELOG.md)：仓库维护资料。
 
-- [中文操作手册](docs/website-contact-guide.zh-CN.md)：账号准备、官方英文资料、中文操作说明、页脚/侧栏接入和联合验收。
-- [浏览器阅读版](docs/website-contact-guide.zh-CN.html)：下载后打开，支持目录跳转、代码复制与打印。
-- [英文 Skill](skills/website-contact-channels/SKILL.md)：可供 Coding Agent 按项目情况执行。
-- [本地测试与交接](docs/LOCAL_TESTING.md)：可运行命令、待验证范围、问题记录。
-- [更新记录](CHANGELOG.md)。
+## 安装与使用
 
-基础方式是原生 `mailto:`、`tel:` 和平台官方 HTTPS 链接。默认不安装聊天 SDK，不需要 API 密钥或 MCP。页脚显示已确认的渠道，侧栏只保留最多四个主要直接联系方式；窄屏回到文档流。
+本节是本仓库唯一维护的终端 Agent 安装、调用和更新说明。业务执行从 [SKILL.md](skills/website-contact-channels/SKILL.md) 开始；按它的指引读取配套资源，不另行维护一份执行提示词。
 
-支持 Email、Phone、WhatsApp、LinkedIn、Facebook、Messenger、Instagram、Telegram、LINE、Signal，以及经过核实的其他企业主页。主页和直接聊天分开标注，真实消息收发须由账号所有者参与验证。
+### 获取源码（Linux / macOS / WSL）
 
-## 快速开始
-
-需要 Node.js 20 或以上；本仓库基础检查没有第三方 npm 依赖。
+在终端执行。已有 checkout 时复用原目录，不重复克隆。
 
 ```bash
-git clone https://github.com/wowayou/website-contact-channels.git
-cd website-contact-channels
-npm test
-npm run check:example
+REPO_DIR="$HOME/.local/share/agent-skills-src/website-contact-channels"
+mkdir -p "$(dirname "$REPO_DIR")"
+git clone https://github.com/wowayou/website-contact-channels.git "$REPO_DIR"
+SKILL_DIR="$REPO_DIR/skills/website-contact-channels"
+test -f "$SKILL_DIR/SKILL.md"
 ```
 
-复制 `skills/website-contact-channels/` 到目标 Agent 支持的技能目录，或直接要求 Agent 读取该目录下的 `SKILL.md`。客户端技能目录请按其当前文档确认。不要将整个技能目录部署到生产网站。
+先审阅完整技能目录，包括脚本和引用文件，再进入目标网站项目根目录启动 Agent。不要将本技能仓库部署成网站。
 
-Astro 集成：从 `skills/website-contact-channels/assets/astro/src/` 复制 `contact/` 和两个 Contact 组件，按中文手册接入现有 Footer 与 BaseLayout。默认配置全部关闭；填入客户批准的真实公开信息后再启用。现有网站的依赖、构建和视觉测试在目标项目完成。
+### 方式一：直接使用（无需安装）
 
-## 终端 Agent 使用与维护
+从目标项目启动 Agent，要求其读取 `$SKILL_DIR/SKILL.md` 的实际绝对路径，按文件及相关引用完成任务。将变量展开后的真实路径提供给 Agent。
 
-- [终端 Agent 使用说明](docs/AGENT_USAGE.md)：Codex CLI、Claude Code、Pi 的安装、调用、更新与排查。
-- [AGENTS.md](AGENTS.md)：维护本仓库时遵循的项目规范，不是客户网站的执行 Skill。
+### 方式二：长期使用（推荐共享同一份源码）
 
-## 可以直接给 Agent 的任务
+Codex CLI 与支持共享目录的 Pi 可共同使用以下符号链接：
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+DEST="$HOME/.agents/skills/website-contact-channels"
+if [ ! -e "$DEST" ] && [ ! -L "$DEST" ]; then
+  ln -s "$SKILL_DIR" "$DEST"
+fi
+```
+
+Claude Code 若也需要使用，再建立指向**同一个**技能目录的链接：
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+DEST="$HOME/.claude/skills/website-contact-channels"
+if [ ! -e "$DEST" ] && [ ! -L "$DEST" ]; then
+  ln -s "$SKILL_DIR" "$DEST"
+fi
+```
+
+如果目标已存在，请检查实际指向或内容，必要时手动迁移；不要覆盖已有技能或安装多个同名版本。无法使用符号链接时，复制完整技能目录作为发行快照，更新时重新同步，不直接修改副本。
+
+| 终端 Agent | 从目标项目启动 | 在交互输入框调用 |
+|---|---|---|
+| Codex CLI | `codex` | `$website-contact-channels` |
+| Claude Code | `claude` | `/website-contact-channels` |
+| Pi | `pi` | `/skill:website-contact-channels` |
+
+Pi 未安装或不支持共享目录时，可用 `pi --skill "$SKILL_DIR"` 临时加载，避免同时自动发现同名技能。项目级安装位置和版本差异以客户端官方文档为准。
+
+### 示例任务
 
 ```text
-读取 skills/website-contact-channels/SKILL.md，检查当前项目规范、布局和已有联系方式。
-保留现有设计与无关修改，使用客户确认的公开信息，集中维护配置。
-页脚放已批准的全部渠道，侧栏放主要直接联系入口；窄屏不遮挡内容。
-完成本地实现和实际可做的检查，按 A01–A14 记录证据及尚缺条件。
-真实账号验证、外发消息、发布和费用按已有授权范围执行。
-不要把参考示例的测试结果当作本项目已验收。
+使用 website-contact-channels Skill，为当前网站的页脚和侧边栏接入客户已确认的联系方式。
+参考技能内的输入模板，按 SKILL.md 和其引用的验收标准交付。
+本轮只做本地实现与检查，不部署。
 ```
 
-## 已验证和未验证
+上述是用户任务示例，不是第二套执行规范。
 
-2026-11-27：34 项 Node 链接逻辑检查通过；Skill 结构校验通过。修复了 Signal fragment 分享链接、LINE 示例占位符和邮箱域名标签校验。
+### 更新及排查
 
-**待本地验证：**真实 Astro 编译/类型检查、实际 WordPress 主题集成、视觉/移动端/无障碍及 A01–A14 的真实账号往返。此前参考环境未能访问 npm registry，因此未完成 Astro 编译。本仓库不是已经验证可直接部署的完整 Astro 应用。
+```bash
+git -C "$REPO_DIR" status --short
+# 确认工作区干净后
+git -C "$REPO_DIR" pull --ff-only
+```
 
-语法检查不证明账号归属、服务可用性或消息送达。示例号码和地址不得用于实际业务；不要提交密码、验证码、API key 或客户私密信息。
+符号链接不需要重新复制。启动新 Agent 会话，确认发现的是所需技能及正确路径；无法发现时使用方式一。项目团队也可以固定经过审核的提交，避免无意升级。
 
-## Contributing
+参考：[Agent Skills 开放规范](https://agentskills.io/specification) · [Anthropic Skills 示例仓库](https://github.com/anthropics/skills) · [Codex Skills](https://developers.openai.com/codex/skills) · [Claude Code Skills](https://code.claude.com/docs/en/skills) · [Pi Skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md)。
 
-欢迎通过 issue/PR 提供实际环境、复现步骤、预期与实际结果；请删除私人联系方式和凭据。保持零依赖基础链接路线，新增平台时给出官方原始资料并补充有意义的验证用例。
+客户端路径和调用方式依据官方资料核对（2026-11-27），未在三款终端逐一实测。
+
+## 仓库维护及验证边界
+
+维护本仓库时阅读 [AGENTS.md](AGENTS.md)，按 [LOCAL_TESTING.md](docs/LOCAL_TESTING.md) 执行检查。
+
+历史验证：2026-11-27，34 项 Node 链接逻辑检查及 Skill 结构检查通过。Astro 真实构建、WordPress 集成、响应式与无障碍实测和真实账号消息往返仍待目标项目验证。历史结果不代表当前项目已验收。
+
+相关 Skill：[enterprise-email-operations](https://github.com/wowayou/enterprise-email-operations)。
 
 ## License
 
-[MIT](LICENSE). Third-party service names and linked documents belong to their respective owners. The license covers this repository's original code and documentation, not external platform content or trademarks.
+[MIT](LICENSE). Third-party service names and linked documents belong to their respective owners. The license covers original repository code and documentation, not external platform content or trademarks.

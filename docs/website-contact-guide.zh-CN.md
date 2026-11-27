@@ -299,20 +299,6 @@ node scripts/render-html.mjs /path/to/real-contact.json fragments.html
 
 ## 11｜如何使用配套 Skill
 
-打开仓库的 `skills/website-contact-channels/`（或解压分发包中的同名目录） 中包含英文 `SKILL.md`、三份精确参考文档、Astro 参考代码、JSON 输入模板、Node 校验及 HTML 生成脚本。
-
-将该目录放入目标 Coding Agent 支持的项目级或用户级 skills 目录；各客户端的加载位置/自动触发规则不同，以已安装版本为准。如不支持自动发现，直接将绝对路径交给 Agent，并要求先读 `SKILL.md`。不需要 MCP 连接器，也不必将 Skill 上传到网站生产服务器。
-
-可直接复制给执行 Agent：
-
-```text
-请先读取 website-contact-channels/SKILL.md，按其工作流接入本项目。
-先检查仓库和现有布局，不覆盖已有页脚，不擅自提交或部署。
-使用已确认的客户公开联系方式，集中维护配置；页脚放全量已批准渠道，
-侧栏放最多四个直接联系入口，窄屏采用正常文档流。
-未确认账号、号码、接待能力时先保持关闭；不要编造链接。
-按实际技术栈执行构建与验收，记录证据、未执行项和回滚方法。
-客户本人完成注册及真实消息往返。未经授权不发布。
-```
+终端 Agent 的安装、调用和更新，请统一参考 [README.md — 安装与使用](https://github.com/wowayou/website-contact-channels#安装与使用)。实际执行以 [SKILL.md](https://github.com/wowayou/website-contact-channels/blob/main/skills/website-contact-channels/SKILL.md) 及其引用的资源为准。本手册为人工操作说明，不另维护 Agent 执行标准。
 
 **验收边界：** 本手册与 Skill 是可复用交付材料；没有在真实客户网站上执行账号注册、消息收发或生产部署。实际接入必须按 A01–A14 记录证据。
