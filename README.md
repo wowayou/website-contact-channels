@@ -6,6 +6,7 @@ An English Agent Skill, Chinese operator guide, and lightweight reference compon
 
 - [SKILL.md](skills/website-contact-channels/SKILL.md)：唯一业务执行入口，按需加载 references、assets、scripts。
 - [中文操作手册](docs/website-contact-guide.zh-CN.md) · [HTML 阅读版](docs/website-contact-guide.zh-CN.html)：面向客户与人工操作的说明；不是另一套 Agent 执行标准。
+- [三种联系方式外观预览](skills/website-contact-channels/assets/contact-style-preview.zh-CN.html)：在本地浏览器打开，对照同一张示例产品页的桌面和窄屏布局。
 - [本地测试与交接](docs/LOCAL_TESTING.md) · [AGENTS.md](AGENTS.md) · [更新记录](CHANGELOG.md)：仓库维护资料。
 
 ## 安装与使用

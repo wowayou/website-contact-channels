@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no,email=no">
+  <title>联系方式外观选样 · 工业配件产品页</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f5f0; color: #232e2a; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 68rem; margin: auto; padding: clamp(1rem, 3vw, 2.75rem); }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.8rem); line-height: 1.2; margin-block: .35rem .7rem; }
+    .folio, .serial { font: 600 .78rem/1.5 ui-monospace, monospace; letter-spacing: .09em; }
+    .folio { color: #4d6255; }
+    fieldset { min-width: 0; border: 0; margin: 1.5rem 0 0; padding: 0; }
+    legend { padding: 0; font-weight: 700; }
+    .choices { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-block: .6rem; }
+    .choices label { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: baseline; gap: .2rem .5rem; padding: .85rem; border: 1px solid #a4aea6; border-radius: .4rem; cursor: pointer; background: #fff; }
+    .choices small { grid-column: 2; color: #45594c; font-size: .9rem; }
+    label:has(:checked) { border-color: #24523c; background: #e7efe6; box-shadow: inset 0 0 0 1px #24523c; }
+    input { margin: 0; accent-color: #24523c; }
+    input:focus-visible { outline: 3px solid #174ead; outline-offset: 3px; }
+    .device { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .7rem; min-height: 44px; cursor: pointer; border: 1px solid #a4aea6; border-radius: .3rem; }
+    .stage { margin: .8rem 0 0; padding: clamp(.5rem, 2vw, 1.4rem); background: #e3e7df; border-radius: .5rem; }
+    .sheet { container-type: inline-size; margin: auto; background: white; border: 1px solid #9da9a3; overflow-wrap: anywhere; }
+    main:has(#narrow:checked) .sheet { max-width: 22.5rem; }
+    .mast, .page-foot, .spread { padding: 1rem clamp(.85rem, 3cqi, 2rem); }
+    .mast, .page-foot { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; justify-content: space-between; align-items: baseline; }
+    .mast { border-bottom: 1px solid #bdc8c1; color: #234534; }
+    .mast b { letter-spacing: .14em; }
+    .spread { display: grid; gap: 1.25rem; align-items: start; padding-block: 1.4rem; }
+    .product h2 { font: 500 clamp(1.45rem, 4cqi, 2rem)/1.2 Georgia, serif; margin-block: .4rem .8rem; }
+    .drawing { display: block; width: 100%; height: 7.5rem; background: #f1f4ef; color: #456551; border: 1px solid #d7dfd7; }
+    .caption, .hours { font-size: .88rem; color: #475b50; margin-top: .55rem; }
+    .quick { padding: 1rem; border-block: 2px solid #254e39; }
+    .quick h3 { font-size: 1.2rem; margin-block: .3rem .6rem; }
+    .quick dl > div { display: flex; gap: .5rem 1rem; flex-wrap: wrap; justify-content: space-between; align-items: baseline; padding-block: .55rem; border-top: 1px solid #b4c3b7; }
+    .quick dd, .links span { text-decoration: underline; text-underline-offset: .17em; }
+    .page-foot { background: #edf2ec; border-top: 1px solid #bac7ba; }
+    .links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .92rem; }
+    /* Each direction changes hierarchy and placement, not the contact data. */
+    main:has(#band:checked) .quick { color: #fff; background: #224d39; border: 0; }
+    main:has(#band:checked) .quick dl { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }
+    main:has(#band:checked) .quick dl > div { flex-direction: column; gap: 0; border: 1px solid #b3c6b6; padding: .5rem .8rem; }
+    main:has(#band:checked) .quick dl > div:first-child { color: #163723; background: #f1f5e8; }
+    main:has(#band:checked) .quick dt { font-size: .8rem; }
+    main:has(#band:checked) .hours { color: #e2eee1; }
+    main:has(#card:checked) .quick { background: #faf3e5; border: 1px solid #baaa8a; border-inline-start: .4rem solid #926641; padding: 1.25rem; }
+    main:has(#card:checked) .quick h3 { font: italic 1.65rem/1.2 Georgia, serif; }
+    main:has(#card:checked) .quick dl > div { display: block; border: 0; }
+    main:has(#card:checked) .quick dt { font: .78rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; }
+    main:has(#card:checked) .hours { padding-top: .65rem; border-top: 1px dashed #baaa8a; font-weight: 650; color: #533b25; }
+    @container (min-width: 42rem) {
+      main:not(:has(#band:checked)) .spread { grid-template-columns: minmax(0, 3fr) minmax(17rem, 2fr); }
+      main:has(#card:checked) .quick { align-self: center; margin-inline-start: .8rem; }
+      main:has(#band:checked) .quick { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; }
+      main:has(#band:checked) .quick dl { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+    }
+    figcaption { margin-top: .8rem; font-size: .9rem; }
+    .decision { margin-top: 1.25rem; padding-inline-start: .85rem; border-inline-start: .22rem solid #526b58; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="folio" lang="en">FIELD STUDY &nbsp;/&nbsp; 01 &nbsp;·&nbsp; CONTACT PLACEMENT</p>
+    <h1>买家看完规格，在哪里联系销售？</h1>
+    <p>同一张虚构工业配件产品页，同一组渠道。切换选样，比较联系区会不会抢正文、邮箱和电话是否好找。</p>
+  </header>
+  <fieldset>
+    <legend>选择外观预览</legend>
+    <div class="choices">
+      <label><input type="radio" name="direction" id="index" checked> <strong>A · 规格索引</strong><small>参数旁按行对齐，便于扫读；桌面需留出侧栏宽度。</small></label>
+      <label><input type="radio" name="direction" id="band"> <strong>B · 询价横条</strong><small>读完参数先看到邮箱；色块醒目，不宜紧挨已有询价按钮。</small></label>
+      <label><input type="radio" name="direction" id="card"> <strong>C · 销售名片</strong><small>独立纸卡突出接待渠道和时段；更亲切，也更占空间。</small></label>
+    </div>
+  </fieldset>
+  <label class="device"><input type="checkbox" id="narrow"> 模拟窄屏（最多 360px）</label>
+  <figure class="stage">
+    <div class="sheet" lang="en">
+      <header class="mast"><b>FIELDWORKS</b><span class="serial">PRODUCT CATALOGUE</span></header>
+      <div class="spread">
+        <section class="product">
+          <p class="serial">FITTINGS &nbsp;/&nbsp; PLATE 06</p>
+          <h2>Reducing sleeve</h2>
+          <svg class="drawing" viewBox="0 0 400 130" aria-hidden="true" focusable="false">
+            <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1l2-2m-1 8l7-7m-1 8l2-2" stroke="currentColor" stroke-width=".75"/></pattern></defs>
+            <g stroke="currentColor" fill="none">
+              <path d="M32 65h336" stroke-dasharray="10 4 2 4"/>
+              <path d="M73 31h104l22 13h104v13H167l-12-8H73z M73 99h104l22-13h104V73H167l-12 8H73z" fill="url(#hatch)" stroke-width="2"/>
+              <path d="M73 27V10m230 28V10M73 16h230m-234 4 8-8m222 8 8-8"/>
+            </g>
+            <text x="312" y="118" fill="currentColor" font-size="10" font-family="monospace">FIG. 06</text>
+          </svg>
+          <p class="caption">Stainless steel &nbsp;·&nbsp; Threaded connection</p>
+        </section>
+        <aside class="quick" aria-label="Priority direct contacts">
+          <p class="serial">SALES DESK</p><h3>Contact sales</h3>
+          <dl><div><dt>Email</dt><dd>sales@example.com</dd></div><div><dt>Call</dt><dd>+1 202 555 0123</dd></div></dl>
+          <p class="hours">Mon–Fri, 09:00–18:00 (UTC+8)</p>
+        </aside>
+      </div>
+      <footer class="page-foot"><b>Contact &amp; follow</b><div class="links"><span>sales@example.com</span><span>+1 202 555 0123</span><span>WhatsApp</span><span>LinkedIn company page</span></div></footer>
+    </div>
+    <figcaption>仅作外观比较：企业、产品与接待资料均为示例，联系方式是可复制的文字，不会拨号、发信或打开社媒。</figcaption>
+  </figure>
+  <p class="decision"><strong>这个示例建议先看 A：</strong>邮箱和电话沿用规格表的读法，不打断参数比较。如果产品页已有满宽表格，试 B；如果买家需要先确认接待时段，试 C。你可以选一个方向并提出修改，也可以三个都不选，请开发者按你的网站另做预览。切换选样不表示同意上线。</p>
+</main>
+</body>
+</html>

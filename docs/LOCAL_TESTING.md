@@ -10,6 +10,10 @@ npm run check:example
 
 预期 `PASS: 34 bundled checks`；示例配置应显示 `0 enabled channels`。不需要 `npm install`。测试使用合成数据且不发起外部消息。
 
+### 外观选样页（改动预览时）
+
+用本地浏览器打开[外观对照页](../skills/website-contact-channels/assets/contact-style-preview.zh-CN.html)，无需服务或安装依赖。用 Tab 进入选项，方向键切换 A/B/C，空格切换窄屏；确认桌面上的索引侧栏、正文下方横条和销售名片确实不同。检查 320px 下各方案均为单列，联系资料未增减、未溢出；示例数据不可外呼，不影响实际项目配置。此检查不能替代目标站的 A03–A05 或渠道实测。
+
 ## 2. 验证真实公开配置
 
 将 Skill 内的 `assets/contact-input.example.json` 复制到私有项目配置，填写真实值。只将可公开的地址放进构建配置；内部负责人、恢复信息另行保存。批准字段仅表明获准公开，不能替代真实验收。

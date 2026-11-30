@@ -45,7 +45,8 @@
 </tr>
 </tbody>
 </table><figure class="diagram"><div class="mock"><div class="mockhead">EXAMPLE INDUSTRIAL <small>Products · About · Contact</small></div><div class="mockbody"><div class="mockcontent"><strong>Industrial fittings</strong><p>Product information and specifications</p><div class="mockline"></div><div class="mockline short"></div></div><aside><strong>Contact sales</strong><span>Email</span><span>WhatsApp</span><span>Call</span></aside></div><div class="mockfoot"><b>Contact &amp; follow</b><span>sales@example.com · +1 202 555 0123</span><span>WhatsApp · LinkedIn · Facebook</span></div></div><figcaption>布局示意（非真实可点击页面）：右侧优先联系，页脚完整信息，窄屏时右侧模块回到文档流。</figcaption></figure>
-<p><strong>设计规则：</strong> 页脚放全量已确认渠道；桌面右侧固定栏只放 2–4 个主要直接渠道（也可用页面内部侧栏）；手机窄屏改为正常文档流，不遮挡表单和底部操作。优先显示文字，不只显示图标。邮件地址及电话号码必须可复制。所有联系方式从同一份配置维护，不为基础链接引入 API、SDK、MCP、聊天插件或服务器。</p>
+<p><strong>设计规则：</strong> 页脚放全量已确认渠道；快捷联系区只放 2–4 个主要直接渠道，不要求固定在右侧。窄屏通常让它跟随正文排列；其他布局也可以，但不能遮挡内容或妨碍操作。优先显示文字，不只显示图标。邮件地址及电话号码必须可复制。所有联系方式从同一份配置维护，不为基础链接引入 API、SDK、MCP、聊天插件或服务器。</p>
+<p><strong>先看效果，再选外观。</strong> <a href="../skills/website-contact-channels/assets/contact-style-preview.zh-CN.html">打开三种外观对照（本地 HTML，无需安装）</a>。同一张虚构工业配件页可以切换「规格索引」「询价横条」「销售名片」，也能模拟窄屏。实际接入不必从这三款里选。开发者可以全部另做，例如把联系入口放在买家选完型号的位置，而不再加一个浮动栏。请在你的网站页面上比较方案，选定后再接入；查看预览不表示同意上线。</p>
 <h2 id="section-02">02｜客户与开发者如何配合</h2>
 <h3>开工资料表（复制给客户填写）</h3>
 <table>
@@ -99,7 +100,7 @@
 </tbody>
 </table>
 <p>客户本人负责注册、验证码、实名/企业审核（如需要）、找回方式、双重验证、授权与接待；开发者负责核对格式、页面实现、测试与交接。账号属于客户，不用开发者个人手机号替代。平台地区可用性、账号资格和审核结果因主体及地区而异；不能注册或无法稳定接待就暂不展示，不使用虚假资料或规避限制的办法。已存在的可靠账号直接复用。</p>
-<p>顺序：选择渠道 → 客户开通及配置 → 客户提供公开链接 → 开发者接入测试环境 → 客户联合验收 → 经同意上线 → 复测与维护。不要把真实密码、验证码、密钥发给 Agent。</p>
+<p>顺序：选择渠道 → 客户开通及配置 → 客户提供公开链接 → 对照项目预览、选定外观 → 开发者接入测试环境 → 客户联合验收 → 经同意上线 → 复测与维护。不要把真实密码、验证码、密钥发给 Agent。</p>
 <h2 id="section-03">03｜逐个开通渠道：从账号到链接</h2>
 <p>以下使用虚构示例 <code>sales@example.com</code>、北美保留示例号码 <code>+1 202 555 0123</code> 和 <code>REPLACE-ME</code>。<strong>不能将这些示例发布到生产网站，也不要向示例账号发送消息。</strong> 官方页面如无中文，下方是对应操作要点的中文说明，不是逐字全文翻译。菜单会随版本和账号状态变化，遇到不同界面以官方文档和实际后台为准。</p>
 <h3>3.1 邮箱：Email</h3>
@@ -322,18 +323,18 @@ node scripts/render-html.mjs /path/to/real-contact.json fragments.html
 </tr>
 <tr>
 <td>A03</td>
-<td>页面位置</td>
-<td>页脚全量、侧栏仅主要直接渠道；首页、产品、文章、联系页及各语言实际检查，不破坏旧布局。</td>
+<td>外观与位置</td>
+<td>对照客户选定的预览和调整意见（或记录沿用现有外观的原因）；页脚全量、侧栏仅主要直接渠道；首页、产品、文章、联系页及各语言实际检查，不破坏旧布局。</td>
 </tr>
 <tr>
 <td>A04</td>
-<td>移动端</td>
-<td>320/390/768/1440px、200% 缩放、手机及电脑实测，无遮挡、横向溢出或覆盖隐私弹窗。</td>
+<td>布局与遮挡</td>
+<td>检查 320/390/768/1440px、200% 缩放、手机与电脑；滚动页面并打开已有菜单、隐私提示或客服组件，确认内容可读、控件可操作、无横向溢出。</td>
 </tr>
 <tr>
 <td>A05</td>
 <td>无障碍</td>
-<td>键盘 Tab 能进入所有链接、焦点清晰、含义可读，建议触控高度至少 44px；关闭 JS 后基础链接仍有效。</td>
+<td>用键盘和触屏找到并启用链接，焦点清晰、名称可读，建议触控高度至少 44px。若有展开面板，不靠悬停也能开关，焦点不会被困住；关闭 JS 后基础链接仍有效。</td>
 </tr>
 <tr>
 <td>A06</td>
